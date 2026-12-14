@@ -1,6 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
-import { BehaviorSubject, Observable, catchError, of, tap, throwError } from 'rxjs';
+import { BehaviorSubject, Observable, catchError, tap, throwError } from 'rxjs';
 import { environment } from '../../environments/environment';
 import { Tarea, TareaEstadoRequest, TareaRequest } from '../models/tarea.model';
 
@@ -17,11 +17,7 @@ export class TareaService {
     listarTareas(): Observable<Tarea[]> {
         return this.http.get<Tarea[]>(this.baseUrl).pipe(
             tap((tareas) => this.tareasSubject.next(tareas)),
-            catchError((error: HttpErrorResponse) => {
-                console.warn('No se pudo cargar tareas desde el backend:', error.message);
-                this.tareasSubject.next([]);
-                return of([]);
-            })
+            catchError(this.manejarError)
         );
     }
 

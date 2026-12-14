@@ -1,6 +1,6 @@
 {
   "hosting": {
-    "public": "y",
+    "public": "dist/tareas-front/browser",
     "ignore": [
       "firebase.json",
       "**/.*",

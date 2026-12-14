@@ -1,0 +1,37 @@
+@let listaTareas = (tareas$ | async) ?? [];
+
+<header class="app-header">
+  <div class="header-inner">
+    <div class="brand">
+
+      <div class="brand-badge" aria-hidden="true">✓</div>
+
+      <div>
+        <h1>Gestión de Tareas</h1>
+        <p>Panel reactivo conectado a API REST y Firestore</p>
+      </div>
+    </div>
+
+    <div class="header-stats">
+      <span class="stat-chip">Total: <strong>{{ listaTareas.length }}</strong></span>
+      <span class="stat-chip chip-pendiente">
+        Pendientes: <strong>{{ contarPendientes(listaTareas) }}</strong>
+      </span>
+      <span class="stat-chip chip-completada">
+        Completadas: <strong>{{ contarCompletadas(listaTareas) }}</strong>
+      </span>
+    </div>
+  </div>
+</header>
+
+<main class="page-container">
+  <section class="form-card">
+    <app-tarea-form [guardando]="guardando" [tareaEditar]="tareaEnEdicion" (crear)="onCrearTarea($event)"
+      (actualizar)="onActualizarTarea($event)" (cancelarEdicion)="onCancelarEdicion()" />
+  </section>
+
+  <section class="list-section">
+    <app-tarea-list [tareas]="listaTareas" [cargando]="cargando" (editar)="onEditarTarea($event)"
+      (toggleCompletada)="onToggleCompletada($event)" (eliminar)="onEliminarTarea($event)" />
+  </section>
+</main>

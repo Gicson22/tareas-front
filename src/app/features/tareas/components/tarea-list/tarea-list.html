@@ -1,0 +1,43 @@
+@if (cargando) {
+<div class="estado-vacio">
+  <p>Cargando tareas...</p>
+</div>
+} @else if (tareas.length === 0) {
+<div class="estado-vacio">
+  <p>No hay tareas registradas todavía.</p>
+</div>
+} @else {
+<cdk-virtual-scroll-viewport itemSize="96" class="tareas-viewport">
+  <article *cdkVirtualFor="let tarea of tareas; trackBy: trackById" class="tarea-item"
+    [class.completada]="tarea.completada">
+    <div class="tarea-principal">
+      <input type="checkbox" class="tarea-check" [checked]="tarea.completada" (change)="onToggle(tarea)" />
+
+      <div class="tarea-info">
+        <h3 class="tarea-titulo">{{ tarea.titulo }}</h3>
+        <p class="tarea-descripcion">{{ tarea.descripcion }}</p>
+        <div class="tarea-meta">
+          <span>Fecha: {{ tarea.fechaCreacion }}</span>
+          <span>Hora: {{ tarea.horaCreacion }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tarea-estado">
+      <span class="estado-pill" [class.estado-completada]="tarea.completada"
+        [class.estado-pendiente]="!tarea.completada">
+        {{ tarea.completada ? 'Completada' : 'Pendiente' }}
+      </span>
+    </div>
+
+    <div class="tarea-acciones">
+      <button type="button" class="btn-editar" (click)="onEditar(tarea)">
+        Editar
+      </button>
+      <button type="button" class="btn-eliminar" (click)="onEliminar(tarea)">
+        Eliminar
+      </button>
+    </div>
+  </article>
+</cdk-virtual-scroll-viewport>
+}

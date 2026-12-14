@@ -1,0 +1,29 @@
+<form class="tarea-form" [formGroup]="form" (ngSubmit)="onSubmit()">
+  <div class="campo">
+    <label for="titulo">Título</label>
+    <input id="titulo" type="text" formControlName="titulo" placeholder="Ej. Configurar despliegue en Cloud Run" />
+    @if (form.controls.titulo.touched && form.controls.titulo.invalid) {
+    <small class="error">El título es obligatorio (máx. 120 caracteres).</small>
+    }
+  </div>
+
+  <div class="campo">
+    <label for="descripcion">Descripción</label>
+    <textarea id="descripcion" rows="3" formControlName="descripcion"
+      placeholder="Describe brevemente la tarea..."></textarea>
+    @if (form.controls.descripcion.touched && form.controls.descripcion.invalid) {
+    <small class="error">La descripción es obligatoria (máx. 500 caracteres).</small>
+    }
+  </div>
+
+  <div class="form-actions">
+    <button type="submit" class="btn-primary" [disabled]="guardando || form.invalid">
+      {{ tareaActual ? 'Guardar cambios' : 'Agregar tarea' }}
+    </button>
+    @if (tareaActual) {
+    <button type="button" class="btn-cancelar" (click)="cancelarEdicion.emit()">
+      Cancelar
+    </button>
+    }
+  </div>
+</form>
